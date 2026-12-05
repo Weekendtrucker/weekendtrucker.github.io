@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members' Mods — Weekend Trucker</title>
+<!-- Members only: keep this page out of search results. The mod list itself
+     is ENCRYPTED below (AES-256-GCM, key derived from the password with
+     PBKDF2-SHA256), so reading the page source reveals nothing. Built by
+     build_site.py from members_mods.json + members_password.txt. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo.jpg">
+<style>
+:root{--bg:#0b0d12;--surface:#141821;--surface-2:#1b2029;--surface-3:#222835;
+  --border:#262c38;--red:#e01b24;--red-hot:#ff3b3b;--gold:#e8a020;--green:#4ab870;
+  --text:#f2f4f8;--dim:#9aa3b2;--faint:#6b7585;--r:12px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background-image:radial-gradient(900px 480px at 50% -200px,rgba(232,160,32,.14),transparent 70%);
+  background-repeat:no-repeat}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:38px 0 8px;text-align:center}
+.logo{width:96px;height:96px;border-radius:50%;object-fit:cover;
+  box-shadow:0 8px 28px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.06)}
+h1{margin:16px 0 6px;font-size:clamp(26px,5vw,38px);letter-spacing:-.02em}
+h1 .hl{color:var(--gold)}
+.tag{margin:0 auto;max-width:560px;color:var(--dim);font-size:15px}
+.back{display:inline-block;margin-top:14px;color:var(--dim);font-size:14px;text-decoration:none}
+.back:hover{color:var(--text)}
+.gate{max-width:420px;margin:30px auto 0;padding:26px 24px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r);text-align:center}
+.gate h2{margin:0 0 6px;font-size:19px}
+.gate p{margin:0 0 16px;color:var(--dim);font-size:14px}
+.gate input[type=password]{width:100%;padding:13px 15px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--border);color:var(--text);font:inherit;font-size:15px;outline:none}
+.gate input[type=password]:focus{border-color:rgba(232,160,32,.6);box-shadow:0 0 0 3px rgba(232,160,32,.12)}
+.gate label.rm{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 0;
+  color:var(--faint);font-size:13px;cursor:pointer}
+.gate label.rm input{width:16px;height:16px;margin:0;accent-color:#e8a020}
+.gate button{margin-top:14px;width:100%;padding:13px;border:0;border-radius:10px;cursor:pointer;
+  background:linear-gradient(180deg,#f0b23a,#c9850f);color:#1a1204;font:inherit;font-weight:800;font-size:15px}
+.gate button:disabled{opacity:.6;cursor:wait}
+.err{margin-top:12px;color:#ff8d8d;font-size:13.5px;min-height:1.2em}
+.gate .join{margin-top:16px;font-size:13px;color:var(--faint)}
+.gate .join a{color:var(--gold)}
+main{padding:20px 0 60px}
+.intro{color:var(--dim);font-size:14.5px;margin:0 0 18px}
+.mod{padding:18px 20px;margin-bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
+.mod .top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.mod h3{margin:0;font-size:17px}
+.mod .meta{margin-top:3px;font-size:12.5px;color:var(--faint)}
+.mod .g{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:5px;font-size:10.5px;
+  font-weight:700;letter-spacing:.05em;background:rgba(232,160,32,.15);color:var(--gold)}
+.mod p{margin:10px 0 0;color:var(--dim);font-size:14.5px}
+.mod .dl{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;
+  background:linear-gradient(180deg,var(--red-hot),var(--red));color:#fff;text-decoration:none;
+  font-size:13.5px;font-weight:700;white-space:nowrap}
+.mod .dl:hover{filter:brightness(1.1)}
+.empty{padding:36px 10px;text-align:center;color:var(--faint)}
+.out{margin-top:8px;background:none;border:0;color:var(--faint);font:inherit;font-size:13px;
+  text-decoration:underline;cursor:pointer}
+footer{border-top:1px solid var(--border);margin-top:30px;padding:24px 0 40px;text-align:center;
+  color:var(--faint);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="assets/logo.jpg" alt="Weekend Trucker">
+    <h1>Members' <span class="hl">Mods</span></h1>
+    <p class="tag">The mods we build, for YouTube channel members.</p>
+    <a class="back" href="./">← Back to the load orders</a>
+  </header>
+
+  <form class="gate" id="gate" autocomplete="off">
+    <h2>🔒 Members only</h2>
+    <p>Enter the members' password. You'll find it in the members' community post on the
+      Weekend Trucker YouTube channel.</p>
+    <input id="pw" type="password" placeholder="Password" aria-label="Password" required>
+    <label class="rm"><input id="remember" type="checkbox"> Remember me on this device</label>
+    <button id="go" type="submit">Unlock</button>
+    <div class="err" id="err" role="alert"></div>
+    <div class="join">Not a member yet? <a href="https://www.youtube.com/@weekendtrucker/join" target="_blank" rel="noopener">Join on YouTube</a></div>
+  </form>
+
+  <main id="content" hidden></main>
+
+  <footer>
+    <p><strong>Weekend Trucker</strong> &mdash; members' mods.</p>
+    <p>Please don't share the password or re-upload these mods.</p>
+  </footer>
+</div>
+
+<script id="payload" type="application/json">{"v": 1, "iter": 600000, "salt": "yFZagUZ61xGa1ty04XvH2A==", "iv": "GNvgSoX9x86LFNs8", "data": "hnMXWxNnM6oqg2GB2shJQrJRwQkmnjMLGzM1RCuGVI4vZDa1fu/R2X8oeXg5I5EBzRYi8darooEbNM+ctOaJ1iJyUyZavzD9zOk5AmaB2pxnE3F2tsHUwu17L4/qYzjGXxRpmvA6CookbdAU5UVj5+Mnw9CxCclv/4tPB+/jrZp7A8n+XBqKn6m2Xcm1J1g+hC3osWJl8DokNOwYMqvfqctZ+ke9PSntlVfp7ZBIpIyKi57bbPFjKajEOVtAaPmmW0Bw87WN94A/eU2+ZzGMgMb55IEHjFZGJRzcPetAQAq/SJOX64KiOiSX6XAl8Xx84U74GAPZN7hPBdqHmGG1seYtP1COWHi8ZJc4r+sVNRM3wKccGPTBoqYqGoC3tQMQ3JoXFWnNRmRDRTd/zcOqZbsiFUhBok/V+FIhWwS6gcY4XcfEwvPI/jjIQXc2w3FEt8Lq0D2+qmRgHsX1IQbmna/aIJPvE+tunL7M9+Deedj+fJDiXNutQvCnpTctAYRcZt9y6RBMdVimULZwhBKMPgaMu/UiaDylXKhcIgbB2vnMht3wTT0U6j8ePsBaUDNkdidWLpNQVQ9jQgVxOgf+1GEI14Iyko3Y2xEIq+87RXry5YOHnjWBRDZr/3gQd56lZ5wb/juuh/+1k6bYV2IBjyJuNzQd10bxe0/L2OA7X0mB7okHoC6J8jbAAAV55rqK8kE2kM7YClCE8rg0MIeC8E+TuzZrRj7kk7QyWrwCn1PouIJiubT5TojHqgsoBqbqh3ZfOPvmcaBsyKUUrOHZW0JqrCjMDOpguytObU6mGiLoZWJRhPjfjwQzDd+aQnIC6PJU6kgeiQhneJPwm3JvR0NF39qd1PnSskbstkT6UOSP453HL4DFWRjQkHUQL4qXmSLaKBr0v55Z6HvQ6o7znUB8Af9FFo8uNwWMvpxd2CbVAJKw1jQjP4Ee2nxcSQzLZS6k1JfjqgzCaFJMKPOw4sxVV0XJCgB/knLFjPP8QPXJLO9nmH/ZZtKVKHJYM8GkE1BLstJVP1OT/Goq5ySEUsAp82fl5NdmaIOeFjKkpDOYwe6dLoPKJ/Vw1xh+x1FMmW1N4VvybSwZdeNn8DrZ/c1/5i0WnIf4xbIWFQxYIUps58Rv1coQ3jKgCCyCGA31dNYW+1zViqYb7B3AsFGUDaz2H8qDmh2u/1pgTJrtZ2kT170ggVkv5tl3kyg/32Yi14jxpptAr2bPChUqKzN67uD2o/FhEt9MBVYqZSDIKKgOvgAiU3p5vYcgyJio5IVlCrssTe4vYiW1m3yopIUB6Rmw5Nw2lQy8A363saEwIo7FLHgULvkAJaHA1BC35ID+RkylEGtxCuvSHck="}</script>
+<script>
+(function(){
+  var P=JSON.parse(document.getElementById('payload').textContent);
+  var KEY='wt-members-pw';
+  var $=function(id){return document.getElementById(id)};
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+
+  function unlock(pw){
+    if(!(window.crypto&&crypto.subtle)) return Promise.reject(new Error('old-browser'));
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey'])
+      .then(function(base){
+        return crypto.subtle.deriveKey(
+          {name:'PBKDF2',salt:b64(P.salt),iterations:P.iter,hash:'SHA-256'},
+          base,{name:'AES-GCM',length:256},false,['decrypt']);
+      })
+      .then(function(key){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(P.iv)},key,b64(P.data)); })
+      .then(function(buf){ return new TextDecoder().decode(buf); });
+  }
+
+  function show(htmlText){
+    $('gate').hidden=true;
+    var c=$('content'); c.innerHTML=htmlText; c.hidden=false;
+    var out=document.createElement('button'); out.className='out'; out.type='button';
+    out.textContent='Lock this page'; c.appendChild(out);
+    out.addEventListener('click',function(){
+      try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}
+      location.reload();
+    });
+  }
+
+  function attempt(pw,quiet){
+    $('go').disabled=true; $('err').textContent=quiet?'':'Checking…';
+    return unlock(pw).then(function(t){
+      try{
+        sessionStorage.setItem(KEY,pw);
+        if($('remember').checked) localStorage.setItem(KEY,pw);
+      }catch(e){}
+      show(t);
+    },function(e){
+      $('go').disabled=false;
+      try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(x){}
+      if(!quiet) $('err').textContent = e&&e.message==='old-browser'
+        ? 'Your browser is too old to open this page. Try an up-to-date Chrome, Edge, Firefox or Safari.'
+        : 'That password isn’t right. It changes from time to time, so check the latest members’ post.';
+    });
+  }
+
+  $('gate').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var pw=$('pw').value; if(pw) attempt(pw,false);
+  });
+
+  var saved=null;
+  try{ saved=sessionStorage.getItem(KEY)||localStorage.getItem(KEY); }catch(e){}
+  if(saved){ $('remember').checked=!!(function(){try{return localStorage.getItem(KEY)}catch(e){}})(); attempt(saved,true); }
+})();
+</script>
+</body>
+</html>
