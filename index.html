@@ -165,6 +165,17 @@ main{padding:4px 0 60px}
   background:rgba(224,27,36,.22);color:#ffdede;font-size:11.5px}
 .chg p{margin:0 16px 12px;font-size:13.5px;color:var(--dim);line-height:1.55}
 .chg p.sm{font-size:12.5px;color:var(--faint)}
+/* "Download blocked?" help under the header buttons (2026-12-26). Opens by
+   itself on weekendtrucker.com/#download-help, so the link can be sent to
+   anyone who is stuck. */
+.help{max-width:760px;margin:18px auto 0;text-align:left;scroll-margin-top:14px}
+.help h2{margin:18px 16px 6px;font-size:15px}
+.help ol,.help ul{margin:0 16px 12px;padding-left:20px;color:var(--dim);font-size:13.5px;line-height:1.55}
+.help li{margin:5px 0}
+.help b{color:var(--text)}
+.help p a,.help li a{color:#ff9a9a}
+.help .stop{margin:14px 16px;padding:11px 14px;border-radius:9px;color:var(--text);
+  background:rgba(232,160,32,.12);border:1px solid rgba(232,160,32,.35)}
 .act{flex:0 0 auto;text-align:right}
 .dl{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;
   background:linear-gradient(180deg,var(--red-hot),var(--red));color:#fff;text-decoration:none;
@@ -227,6 +238,42 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:26px 0 46px;
       <a class="mem" href="members.html">
         🔒 <span>Members' Mods<small>YouTube members only</small></span></a>
     </div>
+
+    <details class="chg help" id="download-help">
+      <summary>Truck Crash Doctor download blocked? Start here</summary>
+      <p>Truck Crash Doctor is a new app, so some browsers and PCs don't recognise it yet and warn you
+        about it. That is common for new apps from small developers. Here is what each message means.</p>
+
+      <h2>First, use the direct link</h2>
+      <p><a href="https://truckmoddoctor.com/crash-doctor" target="_blank" rel="noopener">Download Truck Crash Doctor</a>
+        &mdash; no email and no sign-in. Press the <b>Download</b> button on the page that opens.
+        If that page asks for a password, the link was cut short: use the one here instead.</p>
+
+      <h2>Your browser says "not commonly downloaded" or "couldn't verify"</h2>
+      <ul>
+        <li><b>Edge:</b> open Downloads, point at the file, press the three dots, then <b>Keep</b>.
+          If it asks again, choose <b>Show more</b>, then <b>Keep anyway</b>.</li>
+        <li><b>Chrome:</b> open Downloads, click the file's warning and choose to keep it.</li>
+      </ul>
+      <p class="sm">The exact words change between browser versions.</p>
+
+      <h2>Windows says "Windows protected your PC"</h2>
+      <p>Check your copy first (below). If it's signed, click <b>More info</b>, then <b>Run anyway</b>.</p>
+
+      <h2>Check your copy is the real one</h2>
+      <ol>
+        <li>Right-click <b>Truck Crash Doctor.exe</b> and choose <b>Properties</b>.</li>
+        <li>Open the <b>Digital Signatures</b> tab. The signer should be <b>MICHAEL MARTYN</b>.</li>
+        <li>Select it and press <b>Details</b>. It should say the digital signature is OK.</li>
+      </ol>
+      <p>No Digital Signatures tab, or a different name? Delete that file and use the link above.</p>
+
+      <p class="stop"><b>Does your antivirus say "virus" or "threat"?</b> Don't force it, and don't switch your
+        antivirus off. It is most likely a false alarm, but let us check. Send us the name of your antivirus and
+        the exact message, on <a href="https://discord.gg/pnPE6FyEkw" target="_blank" rel="noopener">Discord</a> or at
+        <a href="mailto:weekendtruckerofficial@gmail.com">weekendtruckerofficial@gmail.com</a>.
+        A screenshot is perfect.</p>
+    </details>
   </header>
 
   <nav role="tablist" id="tabs"><button class="tab" role="tab" id="tab-ets2-promods" data-id="ets2-promods" aria-selected="true" aria-controls="panel-ets2-promods">ETS2 — ProMods<span class="n">114</span></button>
@@ -1116,6 +1163,17 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:26px 0 46px;
 <button class="top" id="top" aria-label="Back to top">↑</button>
 
 <script>
+/* weekendtrucker.com/#download-help opens the help straight away */
+(function(){
+  /* read the hash NOW: the tab code below replaces it with the first tab's */
+  var want=location.hash;
+  function go(hash){
+    if(hash!=='#download-help') return;
+    var h=document.getElementById('download-help'); h.open=true; h.scrollIntoView();
+  }
+  addEventListener('load',function(){ go(want); });
+  addEventListener('hashchange',function(){ go(location.hash); });
+})();
 (function(){
   var KEY='wt-downloaded', first='ets2-promods', active=first, hideDone=false;
   var $=function(s){return document.querySelector(s)};
